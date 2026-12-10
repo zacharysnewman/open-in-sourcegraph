@@ -39,11 +39,11 @@ export function activate(context: vscode.ExtensionContext) {
       const repoAlias = config.get<string>("repoAlias", "");
       const repoName = repoAlias !== "" ? repoAlias : workspaceFolder.name;
 
-      // Get the file path relative to the repository root
-      const relativeFilePath = path.relative(
-        workspaceFolder.uri.fsPath,
-        filePath
-      );
+      // Get the file path relative to the repository root, using URL separators
+      const relativeFilePath = path
+        .relative(workspaceFolder.uri.fsPath, filePath)
+        .split(path.sep)
+        .join("/");
 
       // Construct the Sourcegraph URL
       const base = instanceUrl.replace(/\/$/, "");
